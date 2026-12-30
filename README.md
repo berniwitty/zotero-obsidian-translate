@@ -1,4 +1,4 @@
-# zotero-paper-loop
+# zotero-obsidian-translate
 
 在 Zotero 里用不同颜色划线，Obsidian 里自动出现按含义分好组的论文笔记。附带整篇论文中英对照翻译（PDF2zh）的安装，以及一套让 Claude Code 陪你读论文的流程和 skill。
 
@@ -72,8 +72,8 @@
 ### 用命令行
 
 ```bash
-git clone https://github.com/berniwitty/zotero-paper-loop.git
-cd zotero-paper-loop
+git clone https://github.com/berniwitty/zotero-obsidian-translate.git
+cd zotero-obsidian-translate
 python3 scripts/install.py --vault ~/Documents/PaperVault   # 换成你的笔记库；加 --dry-run 只看会做什么
 ```
 
@@ -83,7 +83,7 @@ python3 scripts/install.py --vault ~/Documents/PaperVault   # 换成你的笔记
 
 ### 用 Claude Code 安装
 
-把本仓库克隆到 `~/.claude/skills/zotero-paper-loop`，然后对 Claude Code 说「帮我装 Zotero 划线同步」，它会按 [references/install.md](references/install.md) 一步步来。
+把本仓库克隆到 `~/.claude/skills/zotero-obsidian-translate`，然后对 Claude Code 说「帮我装 Zotero 划线同步」，它会按 [references/install.md](references/install.md) 一步步来。
 
 ### 整篇翻译（可选，macOS）
 

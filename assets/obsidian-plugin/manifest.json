@@ -4,6 +4,6 @@
   "version": "0.3.0",
   "minAppVersion": "1.4.0",
   "description": "Automatically sync Zotero highlights and notes into per-paper Markdown notes, grouped by color meaning. Read-only access to Zotero via its local API.",
-  "author": "zotero-paper-loop",
+  "author": "zotero-obsidian-translate",
   "isDesktopOnly": true
 }

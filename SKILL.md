@@ -1,5 +1,5 @@
 ---
-name: zotero-paper-loop
+name: zotero-obsidian-translate
 description: 搭建和使用「Zotero 划线 → Obsidian 笔记」的读论文流程：安装 Obsidian 插件，把 Zotero 里按颜色划的线和便签自动同步进每篇论文的笔记并按颜色含义分组；安装 PDF2zh 本地翻译服务，整篇翻译成中英对照 PDF；修改颜色含义；排查不同步、翻译失败。用户说「装 Zotero 同步」「Zotero 划线同步到 Obsidian」「配置 pdf2zh」「改标注颜色含义」「划线没同步过来」「搭一个读论文的笔记库」时使用。
 ---
 
