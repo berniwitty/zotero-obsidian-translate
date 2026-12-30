@@ -8,9 +8,17 @@
 
 ## 效果
 
+1. 在 Zotero 阅读器里按含义用不同颜色划线、写便签：
+
+![Zotero 阅读器里用六种颜色划线（示意图）](docs/preview/zotero-reader.png)
+
+*示意图（按 Zotero 阅读器（Zotero 7 起）的界面绘制，演示数据为虚构）。*
+
+2. 插件自动把标注写进 Obsidian 里这篇论文的笔记，每种颜色各成一个 `###` 小节；黄色便签汇总进右侧的 `待核对.md`：
+
 ![Obsidian 笔记：Zotero 划线按颜色分节同步，右侧是便签汇总的待核对文件](docs/preview/obsidian-sync.png)
 
-*示意图（按插件实际输出格式绘制，演示数据为虚构）：左边的论文笔记里，每种颜色各有自己的 `###` 小节；右边 `待核对.md` 汇总各篇论文里的黄色便签。*
+*示意图（按插件实际输出格式绘制，演示数据为虚构）。*
 
 在 Zotero 里划线、贴便签，默认每 30 秒检查一次，变化会写进这篇论文的笔记：
 
@@ -39,7 +47,7 @@
 
 ![双栏批注网页](docs/preview/paper-annotated.png)
 
-*示意图（`assets/paper-skill/references/template.css` 的真实样式，演示数据为虚构）。*
+*示意图（`assets/paper-skill/references/template.css` 的真实样式，演示数据为虚构）。这是 skill 生成、在浏览器里打开的网页，不是 Zotero 界面。*
 
 ## 默认颜色
 

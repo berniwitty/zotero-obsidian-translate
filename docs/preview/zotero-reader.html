@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zotero reader preview</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { width:1280px; height:820px; overflow:hidden; background:#e9e9e7; font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; color:#222; }
+  .win { height:100%; display:flex; flex-direction:column; }
+  .tabs { height:36px; background:#dcdcdc; display:flex; align-items:flex-end; padding:0 8px; gap:2px; border-bottom:1px solid #c4c4c4; }
+  .tab { height:32px; background:#f5f5f5; border:1px solid #c4c4c4; border-bottom:none; border-radius:6px 6px 0 0; padding:0 12px; display:flex; align-items:center; gap:8px; font-size:12.5px; color:#333; min-width:250px; }
+  .tab .pdf { width:15px; height:15px; background:#e8473f; border-radius:2px; color:#fff; font-size:8px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .tab .x { margin-left:auto; color:#777; font-size:14px; }
+  .plus { width:30px; height:30px; display:flex; align-items:center; justify-content:center; color:#666; font-size:20px; margin-left:4px; }
+  .toolbar { height:42px; background:#f5f5f5; border-bottom:1px solid #cfcfcf; display:flex; align-items:center; gap:4px; padding:0 10px; }
+  .tb { height:28px; min-width:28px; padding:0 6px; border-radius:5px; display:flex; align-items:center; justify-content:center; gap:5px; color:#444; font-size:12.5px; }
+  .tb svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .tb.on { background:#d6e2f2; color:#1c4f8a; }
+  .tb.act { background:#e6e6e6; }
+  .pagebox { border:1px solid #c9c9c9; border-radius:4px; height:26px; padding:0 9px; display:flex; align-items:center; font-size:12.5px; color:#333; background:#fff; }
+  .sep { width:1px; height:22px; background:#d0d0d0; margin:0 6px; }
+  .dots { display:flex; gap:5px; align-items:center; margin-left:4px; }
+  .dot { width:17px; height:17px; border-radius:50%; border:1px solid rgba(0,0,0,.18); }
+  .dot.sel { box-shadow:0 0 0 2px #f5f5f5, 0 0 0 4px #3b7dd8; }
+  .spacer { flex:1; }
+  .body { flex:1; display:flex; min-height:0; }
+  .side { width:262px; background:#fbfbfb; border-right:1px solid #cfcfcf; display:flex; flex-direction:column; }
+  .side .hd { height:34px; display:flex; align-items:center; padding:0 10px; font-size:12px; font-weight:600; color:#444; border-bottom:1px solid #e2e2e2; justify-content:space-between; }
+  .side .hd .i { color:#777; font-weight:400; }
+  .cards { padding:8px; overflow:hidden; }
+  .card { background:#fff; border:1px solid #d9d9d9; border-left:4px solid #ccc; border-radius:3px; padding:7px 9px; margin-bottom:7px; font-size:11.5px; line-height:1.45; color:#222; position:relative; }
+  .card .meta { margin-top:5px; padding-top:4px; border-top:1px solid #eee; color:#666; font-size:10.5px; display:flex; justify-content:space-between; }
+  .card .cm { color:#333; margin-top:3px; }
+  .card .hm { color:#555; font-weight:500; }
+  .card.note { background:#fff9dd; }
+  .view { flex:1; background:#e4e4e2; overflow:hidden; position:relative; display:flex; justify-content:center; padding:14px 0; }
+  .page { width:620px; background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.25); padding:46px 58px; font-family:"Times New Roman",Georgia,serif; color:#111; font-size:13.2px; line-height:1.62; position:relative; }
+  .page .journal { text-align:center; font-size:10px; letter-spacing:1.2px; color:#666; font-family:-apple-system,Arial,sans-serif; margin-bottom:18px; }
+  .page h1 { font-size:19px; text-align:center; font-weight:700; margin-bottom:6px; line-height:1.3; }
+  .page .auth { text-align:center; font-size:11.5px; color:#444; margin-bottom:20px; font-style:italic; }
+  .page h2 { font-size:12px; font-weight:700; margin:14px 0 5px; letter-spacing:.3px; }
+  .page p { text-align:justify; margin-bottom:7px; }
+  mark { color:inherit; padding:1px 0; border-radius:1px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  mark.red { background:rgba(255,102,102,.52); }
+  mark.yel { background:rgba(255,212,0,.58); }
+  mark.grn { background:rgba(95,178,54,.42); }
+  mark.blu { background:rgba(46,168,229,.42); }
+  mark.org { background:rgba(241,152,55,.48); }
+  mark.pur { background:rgba(162,138,229,.48); }
+  .sticky { position:absolute; width:17px; height:17px; background:#ffd400; border-radius:2px; box-shadow:0 1px 2px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font-size:10px; color:#6b5a00; font-family:-apple-system,Arial,sans-serif; }
+  .pgfoot { position:absolute; bottom:10px; right:14px; font-size:10px; color:#888; font-family:-apple-system,Arial,sans-serif; }
+  .pgnum { font-family:-apple-system,Arial,sans-serif; }
+</style></head>
+<body><div class="win">
+  <div class="tabs">
+    <div class="tab"><span class="pdf">PDF</span><span>Learning to Read: A Study</span><span class="x">×</span></div>
+    <div class="plus">＋</div>
+  </div>
+  <div class="toolbar">
+    <div class="tb on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div>
+    <div class="sep"></div>
+    <div class="pagebox"><span class="pgnum">1</span>&nbsp;/&nbsp;8</div>
+    <div class="tb"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><path d="M8 5h8M12 5v14M8 19h8"/></svg></div>
+    <div class="sep"></div>
+    <div class="tb act"><svg viewBox="0 0 24 24"><path d="M4 4l7 16 2.2-6.3L19 11z"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><path d="M5 4h14v13l-3 3H5z"/><path d="M8 9h8M8 13h6"/></svg></div>
+    <div class="tb on"><svg viewBox="0 0 24 24"><path d="M4 17l9-9 3 3-9 9H4z"/><path d="M14 6l2-2 4 4-2 2"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><path d="M5 19h14M7 16L15 6l3 2.5L10 18.5"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 5l3 3"/></svg></div>
+    <div class="dots">
+      <span class="dot" style="background:#ff6666"></span>
+      <span class="dot sel" style="background:#ffd400"></span>
+      <span class="dot" style="background:#5fb236"></span>
+      <span class="dot" style="background:#2ea8e5"></span>
+      <span class="dot" style="background:#f19837"></span>
+      <span class="dot" style="background:#a28ae5"></span>
+    </div>
+    <div class="spacer"></div>
+    <div class="tb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+  </div>
+  <div class="body">
+    <div class="side">
+      <div class="hd"><span>Annotations</span><span class="i">⋯</span></div>
+      <div class="cards">
+        <div class="card" style="border-left-color:#ffd400">
+          <div class="hm">Highlight colors work as a lightweight outline of the paper.</div>
+          <div class="cm">颜色即目录——按功能划，比按主题划更有结构。</div>
+          <div class="meta"><span>Page 1</span><span>Highlight</span></div>
+        </div>
+        <div class="card" style="border-left-color:#5fb236">
+          <div class="hm">Across three benchmarks, recall improves by 18% over uncolored highlighting (n = 42).</div>
+          <div class="cm">样本量 42，三个 benchmark 都在同一领域。</div>
+          <div class="meta"><span>Page 1</span><span>Highlight</span></div>
+        </div>
+        <div class="card note" style="border-left-color:#ffd400">
+          <div>和上周那篇对照着看，「颜色即目录」这个说法能不能推广。</div>
+          <div class="meta"><span>Page 1</span><span>Note</span></div>
+        </div>
+        <div class="card" style="border-left-color:#2ea8e5">
+          <div class="hm">Each annotation is linked back to the section that contains it.</div>
+          <div class="meta"><span>Page 1</span><span>Highlight</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="view">
+      <div class="page">
+        <div class="journal">JOURNAL OF READING RESEARCH · 2025</div>
+        <h1>Learning to Read: A Study</h1>
+        <div class="auth">Ada Li</div>
+        <h2>Abstract</h2>
+        <p>Reading a paper is easier when the reader marks text according to what each passage does for the argument. <mark class="yel">Highlight colors work as a lightweight outline of the paper.</mark> <mark class="blu">We group marks into six functional classes and sync them to structured notes.</mark></p>
+        <h2>1. Introduction</h2>
+        <p>Marks are stored by the reader's own tool. <mark class="blu">Each annotation is linked back to the section that contains it.</mark> <mark class="org">Color-coded annotation schemes date back to paper-based reading research.</mark> <mark class="pur">The six-class scheme can be reused as the label set for my own reading agent.</mark></p>
+        <h2>2. Results</h2>
+        <p><mark class="grn">Across three benchmarks, recall improves by 18% over uncolored highlighting (n = 42).</mark> <mark class="red">Readers who mark by function recall more of the argument than readers who mark by topic.</mark> The benefit is stable across paragraph lengths and disappears only when outlines exceed five levels of nesting.</p>
+        <div class="sticky" style="right:22px; top:232px">≡</div>
+        <div class="sticky" style="right:22px; top:420px">≡</div>
+        <div class="pgfoot">1 / 8</div>
+      </div>
+    </div>
+  </div>
+</div></body></html>
