@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Annotated paper preview</title>
+<link rel="stylesheet" href="../../assets/paper-skill/references/template.css">
+<style>
+  body { width:1280px; overflow:hidden; }
+  .navbar { display:flex; align-items:center; gap:18px; padding:.7rem 2rem; flex-wrap:wrap; }
+  .navbar .ptitle { font-family:'Lora', Georgia, serif; font-size:1.22rem; font-weight:600; letter-spacing:.2px; }
+  .navbar .ctx { font-family:'IBM Plex Sans',-apple-system,sans-serif; font-size:.72rem; background:rgba(255,255,255,.16); padding:2px 9px; border-radius:10px; }
+  .legend { display:flex; gap:12px; margin-left:auto; font-family:'IBM Plex Sans',-apple-system,'PingFang SC',sans-serif; font-size:.74rem; align-items:center; }
+  .chip { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .chip i { width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.15); }
+  .section-nav { display:flex; gap:6px; padding:.45rem 2rem; font-family:'IBM Plex Sans',-apple-system,'PingFang SC',sans-serif; font-size:.8rem; }
+  .section-nav span { padding:3px 10px; border-radius:12px; color:#374151; }
+  .section-nav span.active { background:#1e3a5f; color:#fff; }
+  .content { max-width:none; padding:1.5rem 2rem 1.2rem; }
+  .paragraph-group { grid-template-columns:42% 1fr; gap:1.8rem; margin-bottom:1.25rem; }
+  .orig { font-size:1.02rem; line-height:1.78; color:#1f2937; }
+  .orig p { margin:0; }
+  mark { padding:1px 2px; border-radius:2px; color:#111; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .annotation-card { font-family:'IBM Plex Sans',-apple-system,'PingFang SC',sans-serif; font-size:.84rem; line-height:1.62; color:#1f2937; padding:.75rem .95rem; margin-bottom:.6rem; }
+  .annotation-card div { margin:1px 0; }
+  .annotation-card b { color:#1e3a5f; font-weight:600; }
+  .annotation-card .alt { border-left-color:#f59e0b; }
+  .annotation-card .m { border-left-color:#3b82f6; }
+  .annotation-card .e { border-left-color:#22c55e; }
+  .sec-tag { font-family:'IBM Plex Sans',-apple-system,'PingFang SC',sans-serif; font-size:.7rem; color:#6b7280; letter-spacing:.4px; text-transform:uppercase; margin:0 0 .3rem; }
+</style></head>
+<body>
+<div class="navbar">
+  <span class="ptitle">Learning to Read: A Study</span>
+  <span class="ctx">精读 · 双栏批注</span>
+  <div class="legend">
+    <span class="chip"><i style="background:#fecaca"></i>最核心观点</span>
+    <span class="chip"><i style="background:#fef08a"></i>核心论点</span>
+    <span class="chip"><i style="background:#bbf7d0"></i>证据</span>
+    <span class="chip"><i style="background:#bfdbfe"></i>方法与算法</span>
+    <span class="chip"><i style="background:#fed7aa"></i>背景与现状</span>
+    <span class="chip"><i style="background:#e9d5ff"></i>可用于我的研究</span>
+  </div>
+</div>
+<div class="section-nav">
+  <span>摘要</span><span class="active">引言</span><span>相关工作</span><span>方法</span><span>实验</span><span>讨论</span><span>结论</span>
+</div>
+<div class="content">
+  <div class="paragraph-group">
+    <div class="orig">
+      <div class="sec-tag">Abstract</div>
+      <p>Reading a paper is easier when the reader marks text according to what each passage does for the argument. <mark class="thesis">Highlight colors work as a lightweight outline of the paper.</mark> <mark class="methodology">We group marks into six functional classes and sync them to structured notes.</mark></p>
+    </div>
+    <div>
+      <div class="annotation-card" style="border-left-color:#eab308">
+        <div><b>① 段落功能</b>：提出全文主张——颜色本身就是论文的结构提纲。</div>
+        <div><b>② 逻辑角色</b>：从阅读方法引出工具设计。</div>
+        <div><b>③ 论证技巧</b>：先给可检验的主张，再用方法承接；没有交代为何是六类。</div>
+      </div>
+    </div>
+  </div>
+  <div class="paragraph-group">
+    <div class="orig">
+      <div class="sec-tag">Introduction</div>
+      <p>Marks are stored by the reader's own tool. <mark class="methodology">Each annotation is linked back to the section that contains it.</mark> <mark class="background">Color-coded annotation schemes date back to paper-based reading research.</mark> <mark class="relevance">The six-class scheme can be reused as the label set for my own reading agent.</mark></p>
+    </div>
+    <div>
+      <div class="annotation-card" style="border-left-color:#3b82f6">
+        <div><b>① 段落功能</b>：说明系统如何记录、定位并复用这些标注。</div>
+        <div><b>② 逻辑角色</b>：交代实现机制，并指出可迁移到自己的研究。</div>
+        <div><b>③ 论证技巧</b>：把老方法（纸笔彩色标注）和新工具连起来；可迁移性是作者推断，未做验证。</div>
+      </div>
+    </div>
+  </div>
+  <div class="paragraph-group">
+    <div class="orig">
+      <div class="sec-tag">Results</div>
+      <p><mark class="evidence">Across three benchmarks, recall improves by 18% over uncolored highlighting (n = 42).</mark> <mark class="core">Readers who mark by function recall more of the argument than readers who mark by topic.</mark></p>
+    </div>
+    <div>
+      <div class="annotation-card" style="border-left-color:#ef4444">
+        <div><b>① 段落功能</b>：给出支撑全文主张的核心实验证据。</div>
+        <div><b>② 逻辑角色</b>：用对照结果支撑摘要里的主张。</div>
+        <div><b>③ 论证技巧</b>：给出样本量和对照条件，较可信；三个 benchmark 都在同一领域，是潜在漏洞。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

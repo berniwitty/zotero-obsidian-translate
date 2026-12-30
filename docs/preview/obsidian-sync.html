@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Obsidian preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#1e1e1e; --side:#262626; --line:#363636; --text:#dcddde; --muted:#9b9b9b; --accent:#8b7bf5; --link:#8f83f7; }
+  body { width:1280px; height:1350px; overflow:hidden; background:var(--bg); color:var(--text);
+         font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif; font-size:14.5px; line-height:1.65; }
+  .app { display:flex; height:100%; }
+  .ribbon { width:44px; background:#1a1a1a; border-right:1px solid #111; display:flex; flex-direction:column; align-items:center; padding-top:10px; gap:14px; color:#8a8a8a; }
+  .ribbon svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .ribbon .active { color:#c9c0ff; }
+  .side { width:236px; background:var(--side); border-right:1px solid var(--line); padding:8px 0; }
+  .side .vault { display:flex; justify-content:space-between; align-items:center; padding:4px 14px 10px; color:#cfcfcf; font-weight:600; font-size:13.5px; border-bottom:1px solid var(--line); margin-bottom:8px; }
+  .side .items { padding:0 6px; font-size:13.5px; }
+  .side .it { padding:3px 10px; border-radius:4px; color:#c5c5c5; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  .side .it.folder { color:#e0e0e0; font-weight:500; }
+  .side .it.child { padding-left:28px; color:#b6b6b6; }
+  .side .it.sel { background:#3a3a3a; color:#fff; }
+  .side .caret { font-size:10px; color:#888; width:10px; display:inline-block; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .tabbar { height:38px; background:#1a1a1a; display:flex; align-items:stretch; border-bottom:1px solid var(--line); }
+  .tab { padding:0 16px; display:flex; align-items:center; gap:8px; font-size:13px; color:#b8b8b8; border-right:1px solid var(--line); }
+  .tab.active { background:var(--bg); color:#e8e8e8; border-bottom:2px solid var(--accent); }
+  .tab .x { color:#777; font-size:12px; margin-left:4px; }
+  .panes { flex:1; display:flex; min-height:0; }
+  .pane { overflow:hidden; padding:26px 46px; }
+  .pane.note { flex:1.55; }
+  .pane.agg { flex:1; border-left:1px solid var(--line); padding:22px 26px; background:#1d1d1d; }
+  .crumb { color:var(--muted); font-size:12.5px; margin-bottom:18px; }
+  h1 { font-size:27px; font-weight:650; color:#ececec; margin-bottom:14px; letter-spacing:.2px; }
+  .props { display:grid; grid-template-columns:92px 1fr; gap:4px 10px; font-size:12.8px; color:#bdbdbd; margin:0 0 22px; padding:10px 12px; background:#232323; border:1px solid #303030; border-radius:6px; }
+  .props .k { color:#8f8f8f; }
+  .props .tag { background:#333; border-radius:10px; padding:0 8px; margin-right:4px; }
+  .props .status { color:#7ec699; }
+  h2 { font-size:19px; font-weight:620; margin:20px 0 6px; color:#e6e6e6; }
+  h3 { font-size:15px; font-weight:600; margin:15px 0 2px; color:#e2e2e2; }
+  p, li { color:#cfcfcf; }
+  p { margin:6px 0; }
+  ul { list-style:none; margin:2px 0 6px; }
+  ul li { position:relative; padding-left:18px; margin:3px 0; }
+  ul li::before { content:"•"; position:absolute; left:4px; color:#8a8a8a; }
+  ul li ul { margin:2px 0 2px; }
+  ul li ul li { padding-left:16px; color:#a9a9a9; font-size:13.5px; }
+  ul li ul li::before { content:"◦"; left:4px; }
+  .comment { color:#a9a9a9; }
+  a.zl { color:var(--link); text-decoration:none; border-bottom:1px solid rgba(143,131,247,.35); padding-bottom:1px; }
+  a.wl { color:var(--link); text-decoration:none; }
+    blockquote { border-left:3px solid #4a4a4a; margin:6px 0 10px; padding:2px 12px; color:#9f9f9f; font-size:13.5px; background:#232323; border-radius:0 4px 4px 0; }
+  .agg h1 { font-size:20px; margin-bottom:6px; }
+  .agg h2 { font-size:15.5px; margin:14px 0 6px; }
+  .agg h3 { font-size:14px; margin:14px 0 4px; color:#b9b0ff; font-weight:600; }
+  .check { display:flex; gap:9px; align-items:flex-start; margin:6px 0; }
+  .box { flex:none; width:15px; height:15px; border:1.5px solid #777; border-radius:3px; margin-top:4px; display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--accent); }
+  .box.on { border-color:var(--accent); background:rgba(139,123,245,.18); }
+  .wline { /* wrapped bullet text with hanging link */ }
+</style></head>
+<body><div class="app">
+  <div class="ribbon">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8z"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <svg class="active" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.5-4M8.2 13l7.5 4"/></svg>
+    <svg class="active" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+  </div>
+  <div class="side">
+    <div class="vault"><span>PaperVault</span><span style="color:#777">＋</span></div>
+    <div class="items">
+      <div class="it folder"><span class="caret">▾</span>📁 Paper Notes</div>
+      <div class="it child sel"><span class="caret"></span>Li-2025-Learning-Read</div>
+      <div class="it child"><span class="caret"></span>Agrawal-2025-GEPA</div>
+      <div class="it folder"><span class="caret">▾</span>📁 Research Questions</div>
+      <div class="it child"><span class="caret"></span>研究 idea 便签汇总</div>
+      <div class="it folder"><span class="caret">▾</span>📁 Templates</div>
+      <div class="it folder"><span class="caret">▸</span>📁 Annotated</div>
+      <div class="it"><span class="caret"></span>待核对.md</div>
+      <div class="it"><span class="caret"></span>标注颜色速查.md</div>
+      <div class="it"><span class="caret"></span>新手指南.md</div>
+      <div class="it"><span class="caret"></span>我的研究现状.md</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="tabbar">
+      <div class="tab active"><span>📄</span><span>Li-2025-Learning-Read</span><span class="x">×</span></div>
+      <div class="tab"><span>📄</span><span>待核对</span><span class="x">×</span></div>
+    </div>
+    <div class="panes">
+      <div class="pane note">
+        <div class="crumb">Paper Notes › Li-2025-Learning-Read</div>
+        <h1>Learning to Read: A Study</h1>
+        <div class="props">
+          <span class="k">authors</span><span>Ada Li</span>
+          <span class="k">year</span><span>2025</span>
+          <span class="k">status</span><span class="status">reading</span>
+          <span class="k">tags</span><span><span class="tag">paper</span></span>
+        </div>
+        <h2>和我的研究有什么关系</h2>
+        <p>「先按功能划颜色、再按颜色写笔记」的流程，可以搬到我自己的阅读 workflow 里试一试。</p>
+        <h2>Zotero 标注（自动同步）</h2>
+        <blockquote>便签 3 条，划线 9 条。每条末尾是它所在的章节，点一下跳回 Zotero 里的那条标注。</blockquote>
+        <h3>📝 便签 · 🔴 核心 insights（读懂后的观点）（1）</h3>
+        <ul><li>先划颜色再写笔记，比一开始就写自由笔记更容易回顾。 <a class="zl" href="#">结论</a></li></ul>
+        <h3>📝 便签 · 🟣 研究 idea：问题与思考（1）</h3>
+        <ul><li>能不能把颜色含义换成我自己的分类，同步照样成立？ <a class="zl" href="#">方法</a></li></ul>
+        <h3>📝 便签 · 🟡 待办：稍后核实或动手试（1）</h3>
+        <ul><li>和上周那篇对照着看，「颜色即目录」这个说法能不能推广。 <a class="zl" href="#">实验</a></li></ul>
+        <h3>🔴 最核心观点（比黄色更核心）（1）</h3>
+        <ul><li>Readers who mark by function recall more of the argument than readers who mark by topic.（红） <a class="zl" href="#">摘要</a>
+          <ul><li class="comment">我的批注：和我的假设一致</li></ul></li></ul>
+        <h3>🟡 核心论点 / insights（2）</h3>
+        <ul>
+          <li>Highlight colors work as a lightweight outline of the paper. <a class="zl" href="#">引言</a></li>
+          <li>The benefit disappears when more than six colors are used. <a class="zl" href="#">讨论</a></li>
+        </ul>
+        <h3>🟢 证据：实验结果、数据、benchmark、rubric（2）</h3>
+        <ul>
+          <li>Across three benchmarks, recall improves by 18% over uncolored highlighting (n = 42). <a class="zl" href="#">实验</a></li>
+          <li>Inter-annotator agreement reaches κ = 0.81 on the color scheme. <a class="zl" href="#">实验</a></li>
+        </ul>
+        <h3>🔵 方法、机制、算法（2）</h3>
+        <ul>
+          <li>We group marks into six functional classes and sync them to structured notes. <a class="zl" href="#">方法</a></li>
+          <li>Each annotation is linked back to the section that contains it. <a class="zl" href="#">方法</a></li>
+        </ul>
+        <h3>🟠 背景知识、领域现状（1）</h3>
+        <ul><li>Color-coded annotation schemes date back to paper-based reading research. <a class="zl" href="#">相关工作</a></li></ul>
+        <h3>🟣 能用到我的研究（1）</h3>
+        <ul><li>The six-class scheme can be reused as the label set for my own reading agent. <a class="zl" href="#">结论</a></li></ul>
+      </div>
+      <div class="pane agg">
+        <div class="crumb">待核对</div>
+        <h1>待核对</h1>
+        <h2>自动汇总（来自 Zotero 便签）</h2>
+        <blockquote>共 2 条，来自 1 篇论文。处理完一条就打勾。</blockquote>
+        <h3><a class="wl" href="#">Li-2025-Learning-Read</a></h3>
+        <div class="check"><span class="box on">✓</span><span>把「颜色即目录」加进组会分享 <a class="zl" href="#">实验</a></span></div>
+        <div class="check"><span class="box"></span><span>对照上周那篇，确认「颜色即目录」能不能推广 <a class="zl" href="#">讨论</a></span></div>
+      </div>
+    </div>
+  </div>
+</div></body></html>

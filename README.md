@@ -1,10 +1,16 @@
 # zotero-obsidian-translate
 
-在 Zotero 里用不同颜色划线，Obsidian 里自动出现按含义分好组的论文笔记。附带整篇论文中英对照翻译（PDF2zh）的安装，以及一套让 Claude Code 陪你读论文的流程和 skill。
+在 Zotero 里按颜色划线，**一种颜色就是 Obsidian 笔记里的一个章节**：红 = 最核心观点，黄 = 核心论点 / insights，绿 = 证据，蓝 = 方法，橙 = 背景，紫 = 能用到我的研究。插件每 30 秒读一次 Zotero，把划线和便签自动写进对应论文的笔记，按颜色自动排成 `### 🔴 最核心观点（比黄色更核心）`、`### 🟡 核心论点 / insights`……这样的分节；便签另有自己的一套颜色含义（`### 📝 便签 · 🟣 研究 idea：问题与思考`）。每条标注带着它所在的论文章节，点一下跳回 Zotero 里的那条划线。
 
-*A Claude Code skill plus an Obsidian plugin: color-coded Zotero highlights sync automatically into per-paper Obsidian notes, grouped by what each color means. Docs and UI are in Chinese.*
+附带整篇论文中英对照翻译（PDF2zh）的安装，以及一套让 Claude Code（或其他能读 `SKILL.md` 的编程助手）陪你读论文的流程和 skill。
+
+*A Claude Code skill plus an Obsidian plugin: color-coded Zotero highlights sync automatically into per-paper Obsidian notes — each color becomes its own section heading (red = core claim, yellow = thesis, green = evidence, blue = method, orange = background, purple = relevance), and sticky notes get their own color-coded sections. Docs and UI are in Chinese.*
 
 ## 效果
+
+![Obsidian 笔记：Zotero 划线按颜色分节同步，右侧是便签汇总的待核对文件](docs/preview/obsidian-sync.png)
+
+*示意图（按插件实际输出格式绘制，演示数据为虚构）：左边的论文笔记里，每种颜色各有自己的 `###` 小节；右边 `待核对.md` 汇总各篇论文里的黄色便签。*
 
 在 Zotero 里划线、贴便签，默认每 30 秒检查一次，变化会写进这篇论文的笔记：
 
@@ -26,6 +32,14 @@
 - 只重写自动同步那一节，你在笔记其他地方写的内容不动；那一节的开始 / 结束标记被改坏时，插件会跳过这个文件并提示，不会删你的内容。
 - 指定颜色的便签可以汇总到一个待办文件，打过的勾会保留。
 - 对 Zotero 只读，不改你的文献库。
+
+### 精读时：双栏批注网页（可选）
+
+装了 `/paper` skill 后，在笔记库文件夹里让 Claude Code 精读一篇论文，会在 `Annotated/` 生成这样的双栏批注网页：左边原文按同样的六种颜色高亮，右边是逐段批注。
+
+![双栏批注网页](docs/preview/paper-annotated.png)
+
+*示意图（`assets/paper-skill/references/template.css` 的真实样式，演示数据为虚构）。*
 
 ## 默认颜色
 
@@ -50,6 +64,7 @@
 | `assets/pdf2zh/` | 整篇翻译服务的启动脚本；可选用 Claude Code 当翻译模型 |
 | `scripts/` | `install.py`：装笔记库文件和插件；`setup_pdf2zh.sh`：装整篇翻译（仅 macOS） |
 | `references/` | 安装、颜色、排查的细节说明（也是 Claude Code skill 的参考文件） |
+| `docs/preview/` | README 里的预览示意图（HTML 源文件 + 用无头 Chrome 渲染的 PNG） |
 
 ## 安装
 
@@ -58,6 +73,20 @@
 - Zotero 7 或以上（要在 设置 → 高级 里勾选「允许此计算机上的其他应用程序与 Zotero 通讯」；Windows / Linux 在「编辑 → 设置」）
 - Obsidian 1.4 或以上（桌面版）
 - 只有运行安装脚本时才需要 Python 3（macOS 自带；Windows 从 [python.org](https://www.python.org/downloads/) 或 Microsoft Store 装，下面的 `python3` 换成 `py -3`）
+
+三种方式任选一种。用 AI 编程助手最省事；不想用命令行就看「不用命令行」。
+
+### 用 AI 编程助手安装
+
+把仓库克隆到助手的 skills 目录，然后让它按 `SKILL.md` 安装（会照 [references/install.md](references/install.md) 一步步来）：
+
+| 工具 | 安装 skill | 然后对它说 |
+|---|---|---|
+| **Claude Code** | `git clone https://github.com/berniwitty/zotero-obsidian-translate.git ~/.claude/skills/zotero-obsidian-translate` | 「帮我装 Zotero 划线同步」 |
+| **Codex** | `git clone https://github.com/berniwitty/zotero-obsidian-translate.git ~/.codex/skills/zotero-obsidian-translate` | 「帮我装 Zotero 划线同步」 |
+| **Cursor / Windsurf / 其他助手** | `git clone https://github.com/berniwitty/zotero-obsidian-translate.git ~/zotero-obsidian-translate` | 「读 ~/zotero-obsidian-translate/SKILL.md，帮我装 Zotero 划线同步」 |
+
+不克隆、不装 skill 也行：把仓库下载下来，让助手读其中的 `SKILL.md` 和 `references/install.md` 照着做。Windows 把 `~` 换成 `%USERPROFILE%`。
 
 ### 不用命令行
 
@@ -69,7 +98,7 @@
 
 想用 `/paper`（双栏批注网页）：把 `assets/paper-skill/` 整个文件夹复制成 `~/.claude/skills/paper/`（Windows 是 `%USERPROFILE%\.claude\skills\paper`）。
 
-### 用命令行
+### 命令行安装
 
 ```bash
 git clone https://github.com/berniwitty/zotero-obsidian-translate.git
@@ -80,10 +109,6 @@ python3 scripts/install.py --vault ~/Documents/PaperVault   # 换成你的笔记
 已有文件不会被覆盖（命令会列出来让你自己合并）；插件的 `main.js` / `manifest.json` 会更新成仓库版本，插件设置 `data.json` 不动。再加 `--paper-skill` 会把 `/paper` skill 装到 `~/.claude/skills/paper/`（已存在就不动）。
 
 装完在 Obsidian → 设置 → 第三方插件 里退出受限模式并打开 **Zotero Annotation Sync**。
-
-### 用 Claude Code 安装
-
-把本仓库克隆到 `~/.claude/skills/zotero-obsidian-translate`，然后对 Claude Code 说「帮我装 Zotero 划线同步」，它会按 [references/install.md](references/install.md) 一步步来。
 
 ### 整篇翻译（可选，macOS）
 
